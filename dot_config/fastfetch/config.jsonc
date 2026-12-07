@@ -87,7 +87,7 @@
       "type": "command",
       "key": "  󱦠 OS Age",
       "keyColor": "red",
-      "text": "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days"
+      "text": "birth_install=$(stat -c %W / 2>/dev/null || stat -f %B /var/db/.AppleSetupDone 2>/dev/null || stat -f %B / 2>/dev/null); if [ -n \"$birth_install\" ] && [ \"$birth_install\" -gt 0 ] 2>/dev/null; then current=$(date +%s); echo $(((current - birth_install) / 86400)) days; else echo unknown; fi"
     },
     {
       "type": "uptime",

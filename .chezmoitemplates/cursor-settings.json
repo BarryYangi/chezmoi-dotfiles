@@ -2,7 +2,7 @@
   "editor.inlineSuggest.enabled": true,
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
-    "source.organizeImports": "never",
+    "source.organizeImports": "never"
   },
   "eslint.useFlatConfig": true,
   "editor.fontSize": 16,
@@ -27,13 +27,14 @@
   "editor.guides.bracketPairs": "active",
   "vsicons.dontShowNewVersionMessage": true,
   "[python]": {
-    "editor.formatOnType": true,
+    "editor.formatOnType": true
   },
   "redhat.telemetry.enabled": true,
   "vim.leap.enable": true,
   "terminal.integrated.cursorBlinking": true,
   "vim.leap.bidirectionalSearch": true,
   "vim.leap.caseSensitive": true,
+
   // File Nesting
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.expand": false,
@@ -105,23 +106,24 @@
     "shims.d.ts": "*.d.ts",
     "svelte.config.*": "*.env, .babelrc*, .codecov, .cssnanorc*, .env.*, .envrc, .htmlnanorc*, .lighthouserc.*, .mocha*, .postcssrc*, .terserrc*, api-extractor.json, ava.config.*, babel.config.*, contentlayer.config.*, cssnano.config.*, cypress.*, env.d.ts, formkit.config.*, formulate.config.*, histoire.config.*, houdini.config.*, htmlnanorc.*, jasmine.*, jest.config.*, jsconfig.*, karma*, lighthouserc.*, mdsvex.config.js, playwright.config.*, postcss.config.*, puppeteer.config.*, rspack.config.*, svgo.config.*, tailwind.config.*, tsconfig.*, tsdoc.*, uno.config.*, unocss.config.*, vite.config.*, vitest.config.*, webpack.config.*, windi.config.*",
     "vite.config.*": "*.env, .babelrc*, .codecov, .cssnanorc*, .env.*, .envrc, .htmlnanorc*, .lighthouserc.*, .mocha*, .postcssrc*, .terserrc*, api-extractor.json, ava.config.*, babel.config.*, contentlayer.config.*, cssnano.config.*, cypress.*, env.d.ts, formkit.config.*, formulate.config.*, histoire.config.*, htmlnanorc.*, jasmine.*, jest.config.*, jsconfig.*, karma*, lighthouserc.*, playwright.config.*, postcss.config.*, puppeteer.config.*, rspack.config.*, svgo.config.*, tailwind.config.*, tsconfig.*, tsdoc.*, uno.config.*, unocss.config.*, vitest.config.*, webpack.config.*, windi.config.*",
-    "vue.config.*": "*.env, .babelrc*, .codecov, .cssnanorc*, .env.*, .envrc, .htmlnanorc*, .lighthouserc.*, .mocha*, .postcssrc*, .terserrc*, api-extractor.json, ava.config.*, babel.config.*, contentlayer.config.*, cssnano.config.*, cypress.*, env.d.ts, formkit.config.*, formulate.config.*, histoire.config.*, htmlnanorc.*, jasmine.*, jest.config.*, jsconfig.*, karma*, lighthouserc.*, playwright.config.*, postcss.config.*, puppeteer.config.*, rspack.config.*, svgo.config.*, tailwind.config.*, tsconfig.*, tsdoc.*, uno.config.*, unocss.config.*, vitest.config.*, webpack.config.*, windi.config.*",
+    "vue.config.*": "*.env, .babelrc*, .codecov, .cssnanorc*, .env.*, .envrc, .htmlnanorc*, .lighthouserc.*, .mocha*, .postcssrc*, .terserrc*, api-extractor.json, ava.config.*, babel.config.*, contentlayer.config.*, cssnano.config.*, cypress.*, env.d.ts, formkit.config.*, formulate.config.*, histoire.config.*, htmlnanorc.*, jasmine.*, jest.config.*, jsconfig.*, karma*, lighthouserc.*, playwright.config.*, postcss.config.*, puppeteer.config.*, rspack.config.*, svgo.config.*, tailwind.config.*, tsconfig.*, tsdoc.*, uno.config.*, unocss.config.*, vitest.config.*, webpack.config.*, windi.config.*"
   },
+
   // Formatter
   "[vue]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[json]": {
-    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.defaultFormatter": "vscode.json-language-features"
   },
   "[jsonc]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "gitlens.codeLens.recentChange.enabled": false,
   "gitlens.codeLens.authors.enabled": false,
@@ -132,23 +134,23 @@
     "plaintext": true,
     "markdown": true,
     "scminput": true,
-    "yaml": true,
+    "yaml": true
   },
   "typescript.locale": "zh-CN",
   "errorLens.followCursor": "activeLine",
   "editor.cursorBlinking": "smooth",
   "[astro]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[html]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[css]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "explorer.confirmDragAndDrop": false,
   "[yaml]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "files.autoGuessEncoding": true,
   "workbench.startupEditor": "none",
@@ -158,7 +160,7 @@
   "diffEditor.ignoreTrimWhitespace": false,
   "workbench.editor.empty.hint": "hidden",
   "[typescriptreact]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "security.workspace.trust.untrustedFiles": "open",
   "github.copilot.editor.enableAutoCompletions": true,
@@ -177,13 +179,13 @@
           "entity.name.type.class", //class names
           "constant", //String, Number, Boolean…, this, super
           "storage", //static keyword
-          "keyword", //import, export, return…
+          "keyword" //import, export, return…
         ],
         "settings": {
-          "fontStyle": "italic",
-        },
-      },
-    ],
+          "fontStyle": "italic"
+        }
+      }
+    ]
   },
   "diffEditor.maxComputationTime": 0,
   "extensions.ignoreRecommendations": true,
@@ -192,10 +194,10 @@
   "cSpell.userWords": ["chatbox", "sider", "wisebase"],
 
   "workbench.editorAssociations": {
-    "*.svg": "default",
+    "*.svg": "default"
   },
   "[scss]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "git.ignoreMissingGitWarning": true,
   "gitlens.views.commitDetails.files.layout": "tree",
@@ -205,48 +207,5 @@
   "cursor.composer.shouldChimeAfterChatFinishes": true,
   "cursor.general.emailPrivacyEnabled": true,
   "cursor.general.fontSmoothingAntialiased": true,
-  "window.autoDetectColorScheme": false,
-  // "editor.tokenColorCustomizations": {
-  //   "textMateRules": [
-  //     {
-  //       "name": "italic font",
-  //       "scope": [
-  //         "comment",
-  //         "keyword",
-  //         "storage",
-  //         "keyword.control",
-  //         "keyword.control.from",
-  //         "keyword.control.flow",
-  //         "keyword.operator.new",
-  //         "keyword.control.import",
-  //         "keyword.control.export",
-  //         "keyword.control.default",
-  //         "keyword.control.trycatch",
-  //         "keyword.control.conditional",
-  //         "storage.type",
-  //         "storage.type.class",
-  //         "storage.modifier.tsx",
-  //         "storage.type.function",
-  //         "storage.modifier.async",
-  //         "variable.language",
-  //         "variable.language.this",
-  //         "variable.language.super",
-  //         "meta.class",
-  //         "meta.var.expr",
-  //         "constant.language.null",
-  //         "support.type.primitive",
-  //         "entity.name.method.js",
-  //         "entity.other.attribute-name",
-  //         "punctuation.definition.comment",
-  //         "text.html.basic entity.other.attribute-name",
-  //         "tag.decorator.js entity.name.tag.js",
-  //         "tag.decorator.js punctuation.definition.tag.js",
-  //         "source.js constant.other.object.key.js string.unquoted.label.js"
-  //       ],
-  //       "settings": {
-  //         "fontStyle": "italic"
-  //       }
-  //     }
-  //   ]
-  // }
+  "window.autoDetectColorScheme": false
 }

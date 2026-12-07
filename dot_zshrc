@@ -1,9 +1,11 @@
-# OPENSPEC:START
-# OpenSpec shell completions configuration
-fpath=("$HOME/.oh-my-zsh/custom/completions" $fpath)
-# OPENSPEC:END
-
 export ZSH="$HOME/.oh-my-zsh"
+
+# Homebrew
+if [ -d "/opt/homebrew/bin" ]; then
+  export PATH="/opt/homebrew/bin:$PATH"
+elif [ -d "/home/linuxbrew/.linuxbrew/bin" ]; then
+  export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
+fi
 
 # git clone https://github.com/denysdovhan/spaceship-prompt.git "$ZSH_CUSTOM/themes/spaceship-prompt" --depth=1
 # ln -s "$ZSH_CUSTOM/themes/spaceship-prompt/spaceship.zsh-theme" "$ZSH_CUSTOM/themes/spaceship.zsh-theme"
@@ -21,7 +23,6 @@ fi
 
 # git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
 # git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
-# git clone https://github.com/agkozak/zsh-z $ZSH_CUSTOM/plugins/zsh-z
 plugins=(
   git
   zsh-autosuggestions
@@ -29,7 +30,10 @@ plugins=(
 )
 
 # https://ohmyz.sh/
-source $ZSH/oh-my-zsh.sh
+[[ -f "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
+
+# Directory jumping
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 
 # -------------------------------- #
 # Node Package Manager
@@ -56,9 +60,8 @@ alias re="nr release"
 # Git
 # -------------------------------- #
 
-# Use github/hub
-# brew install hub
-alias git=hub
+# Use github/hub when installed
+command -v hub >/dev/null 2>&1 && alias git=hub
 
 # Go to project root
 alias grt='cd "$(git rev-parse --show-toplevel)"'
@@ -101,7 +104,19 @@ alias gcam='git add -A && git commit -m'
 alias gxn='git clean -dn'
 alias gx='git clean -df'
 
-alias gsha='git rev-parse HEAD | pbcopy'
+function gsha() {
+  local sha
+  sha="$(git rev-parse HEAD)" || return 1
+  if command -v pbcopy >/dev/null 2>&1; then
+    printf '%s' "$sha" | pbcopy
+  elif command -v wl-copy >/dev/null 2>&1; then
+    printf '%s' "$sha" | wl-copy
+  elif command -v xclip >/dev/null 2>&1; then
+    printf '%s' "$sha" | xclip -selection clipboard
+  else
+    printf '%s\n' "$sha"
+  fi
+}
 
 alias ghci='gh run list -L 1'
 
@@ -142,29 +157,35 @@ function gfrb() {
   git rebase "$base"
 }
 
+unalias gd gdc 2>/dev/null || true
+
 function gd() {
-  if [[ -z $1 ]] then
-    git diff --color | diff-so-fancy
+  local diff_args=(--color)
+  [[ -n $1 ]] && diff_args+=("$1")
+  if command -v diff-so-fancy >/dev/null 2>&1; then
+    git diff "${diff_args[@]}" | diff-so-fancy
   else
-    git diff --color "$1" | diff-so-fancy
+    git diff "${diff_args[@]}"
   fi
 }
 
 function gdc() {
-  if [[ -z $1 ]] then
-    git diff --color --cached | diff-so-fancy
+  local diff_args=(--color --cached)
+  [[ -n $1 ]] && diff_args+=("$1")
+  if command -v diff-so-fancy >/dev/null 2>&1; then
+    git diff "${diff_args[@]}" | diff-so-fancy
   else
-    git diff --color --cached "$1" | diff-so-fancy
+    git diff "${diff_args[@]}"
   fi
 }
 
 # -------------------------------- #
 # Directories
 #
-# I put
-# `~/i` for my projects
-# `~/f` for forks
-# `~/r` for reproductions
+# ~/Documents/Project/i -> personal projects
+# ~/Documents/Project/f -> forks
+# ~/Documents/Project/r -> reproductions
+# ~/Documents/Project/w -> work projects
 # -------------------------------- #
 
 function i() {
@@ -179,8 +200,8 @@ function forks() {
   cd -- "$HOME/Documents/Project/f/$1"
 }
 
-function sider() {
-  cd -- "$HOME/Documents/Project/s/$1"
+function works() {
+  cd -- "$HOME/Documents/Project/w/$1"
 }
 
 function pr() {
@@ -192,18 +213,20 @@ function pr() {
 }
 
 function dir() {
-  mkdir -- "$1" && cd -- "$1"
+  mkdir -p -- "$1" && cd -- "$1"
 }
 
 function clone() {
-  if [[ -z $2 ]] then
-    hub clone "$@" && cd "$(basename "$1" .git)"
+  local git_cmd="git"
+  command -v hub >/dev/null 2>&1 && git_cmd="hub"
+  if [[ -z $2 ]]; then
+    "$git_cmd" clone "$@" && cd "$(basename "$1" .git)"
   else
-    hub clone "$@" && cd "$2"
+    "$git_cmd" clone "$@" && cd "$2"
   fi
 }
 
-# Clone to ~/i and cd to it
+# Clone to project dirs and open in VS Code
 function clonei() {
   i && clone "$@" && code . && cd ~2
 }
@@ -221,19 +244,16 @@ function codei() {
 }
 
 function serve() {
-  if [[ -z $1 ]] then
+  if [[ -z $1 ]]; then
     live-server dist
   else
     live-server "$1"
   fi
 }
 
-# homebrew
-if [ -d "/opt/homebrew/bin" ]; then
-  export PATH=/opt/homebrew/bin:$PATH
-elif [ -d "/home/linuxbrew/.linuxbrew/bin" ]; then
-  export PATH=/home/linuxbrew/.linuxbrew/bin:$PATH
-fi
+# -------------------------------- #
+# Runtime & Tools
+# -------------------------------- #
 
 # nvm
 export NVM_DIR="$HOME/.nvm"
@@ -263,37 +283,39 @@ alias ze='zellij'
 alias ff='fastfetch'
 
 # eza
-alias ls='eza --icons --group-directories-first'
-alias l='eza -1 --icons --group-directories-first'
-alias ll='eza -lh --icons --git --group-directories-first'
-alias la='eza -lah --icons --git --group-directories-first'
-alias lt='eza --tree --level=2 --icons --group-directories-first'
-alias lm='eza -lah --icons --git --sort=modified'
-alias lmd='eza -lah --icons --git --sort=modified --reverse'
+if command -v eza >/dev/null 2>&1; then
+  alias ls='eza --icons --group-directories-first'
+  alias l='eza -1 --icons --group-directories-first'
+  alias ll='eza -lh --icons --git --group-directories-first'
+  alias la='eza -lah --icons --git --group-directories-first'
+  alias lt='eza --tree --level=2 --icons --group-directories-first'
+  alias lm='eza -lah --icons --git --sort=modified'
+  alias lmd='eza -lah --icons --git --sort=modified --reverse'
+fi
 
-alias cc="hapi claude"
-alias ccd="hapi claude --dangerously-skip-permissions"
+# AI CLI shortcuts (keep the generic `agent` command unbound)
+alias cc="claude"
+alias ccd="claude --dangerously-skip-permissions"
 alias ccp="claude --dangerously-skip-permissions -p"
 alias ccu="bunx ccusage@latest"
 alias ccuc="npx @ccusage/codex@latest"
+alias cagent='cursor agent'
 
 function y() {
-	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-	yazi "$@" --cwd-file="$tmp"
-	if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
-		builtin cd -- "$cwd"
-	fi
-	rm -f -- "$tmp"
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  yazi "$@" --cwd-file="$tmp"
+  if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+    builtin cd -- "$cwd"
+  fi
+  rm -f -- "$tmp"
 }
-
-eval "$(zoxide init zsh)"
 
 export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS \
   --highlight-line \
   --info=inline-right \
   --ansi \
   --layout=reverse \
-  --border=none
+  --border=none \
   --color=bg+:#2d3f76 \
   --color=bg:#1e2030 \
   --color=border:#589ed7 \
@@ -312,25 +334,19 @@ export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS \
   --color=spinner:#ff007c \
 "
 
-export PATH="$HOME/.local/bin:$PATH"
-
-# bun completions
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+# Local binaries
+if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+  export PATH="$HOME/.local/bin:$PATH"
+fi
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
+if [[ -d "$BUN_INSTALL/bin" ]] && [[ ":$PATH:" != *":$BUN_INSTALL/bin:"* ]]; then
+  export PATH="$BUN_INSTALL/bin:$PATH"
+fi
 
-
-# Added by Antigravity CLI installer
-export PATH="/Users/barry/.local/bin:$PATH"
-
-# >>> grok installer >>>
-export PATH="$HOME/.grok/bin:$PATH"
-fpath=(~/.grok/completions/zsh $fpath)
-autoload -Uz compinit && compinit -C
-# <<< grok installer <<<
-
-# Explicit AI agent command shortcuts. Keep the generic `agent` command unbound.
-alias cagent='cursor agent'
-alias gagent='grok'
+# LM Studio CLI (optional)
+if [[ -d "$HOME/.lmstudio/bin" ]] && [[ ":$PATH:" != *":$HOME/.lmstudio/bin:"* ]]; then
+  export PATH="$PATH:$HOME/.lmstudio/bin"
+fi
