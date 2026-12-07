@@ -38,7 +38,7 @@ chezmoi apply ~/.zshrc           # zsh only
 
 - **`zsh`** (`~/.zshrc`): Shell aliases, functions, completions, and daily CLI workflow. Optional integrations (`hub`, `eza`, `zoxide`, `diff-so-fancy`, `oh-my-zsh`, `nvm`, `bun`, `lmstudio`) are guarded so missing tools degrade cleanly across macOS and Linux.
 - **`nvim`** (`~/.config/nvim`): Editor config based on AstroNvim (`lazy-lock.json` tracked for reproducible plugin versions).
-- **`yazi`** (`~/.config/yazi`): File manager config targeting Yazi `26.9.1`, using the standalone Catppuccin Mocha theme, system apps for media/PDF opening, and Neovim for text editing. Preview/extraction helpers: `ffmpeg`, `7zz` (7zip), `pdftoppm` (Poppler), `magick` (ImageMagick), `jq`. Plugins are locked in `package.toml`; run `ya pkg install` if needed.
+- **`yazi`** (`~/.config/yazi`): File manager config targeting Yazi `26.9.1`, using the standalone Catppuccin Mocha theme, system apps for media/PDF opening, and Neovim for text editing. Preview/extraction helpers: `ffmpeg`, `7zz` (7zip), `pdftoppm` (Poppler), `magick` (ImageMagick), `jq`. Plugins are declared declaratively in `package.toml` (third-party plugin sources are not vendored); run `ya pkg install` after applying.
 - **`zellij`** (`~/.config/zellij`): Terminal multiplexer config with Tokyo Night theme and custom/tmux-friendly keybinds.
 - **`fastfetch`** (`~/.config/fastfetch`): System info layout with random Kitty-protocol PNG logo and cross-platform OS Age calculation (supports both Linux GNU `stat` and macOS BSD `stat`).
 - **`btop`** (`~/.config/btop`): System monitor config (`btop v1.4.8`) with Catppuccin Mocha theme.
