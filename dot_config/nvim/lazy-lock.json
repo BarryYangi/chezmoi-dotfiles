@@ -1,6 +1,6 @@
 {
   "AstroNvim": { "branch": "main", "commit": "a6aca91632fb745fde46cf29e1a5c13ee4596146" },
-  "CopilotChat.nvim": { "branch": "main", "commit": "bdb270dac270a0e27b23bf2ef40482405b3c984d" },
+  "CopilotChat.nvim": { "branch": "main", "commit": "1e06be97df058fa0bb4af54659c39918a4999c86" },
   "LuaSnip": { "branch": "master", "commit": "642b0c595e11608b4c18219e93b88d7637af27bc" },
   "aerial.nvim": { "branch": "master", "commit": "fcc00b2bea7e831899087b7ba7cca073bcfe29cb" },
   "astrocommunity": { "branch": "main", "commit": "a7f6b7d6c8d12b783484e9988ec1718affccfdff" },

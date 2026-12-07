@@ -1,9 +1,8 @@
-local prefix_git_blame = "<Leader>g"
+local prefix = "<Leader>gB"
 
 ---@type LazySpec
 return {
   "f-person/git-blame.nvim",
-  event = "User AstroGitFile",
   specs = {
     {
       "AstroNvim/astrocore",
@@ -11,36 +10,15 @@ return {
       opts = {
         mappings = {
           n = {
-            [prefix_git_blame .. "B"] = { desc = "Git Blame Functions" },
-            [prefix_git_blame .. "Bc"] = {
-              function() vim.cmd [[GitBlameOpenCommitURL]] end,
-              desc = "Git Blame Open Commit URL",
-            },
-            [prefix_git_blame .. "Bs"] = {
-              function() vim.cmd [[GitBlameCopySHA]] end,
-              desc = "Git Blame Copy SHA",
-            },
-            [prefix_git_blame .. "Bo"] = {
-              function() vim.cmd [[GitBlameOpenFileURL]] end,
-              desc = "Git Blame Open File URL",
-            },
-            [prefix_git_blame .. "By"] = {
-              function() vim.cmd [[GitBlameCopyFileURL]] end,
-              desc = "Git Blame Copy File URL",
-            },
+            [prefix] = { desc = "Git Blame Functions" },
+            [prefix .. "c"] = { "<Cmd>GitBlameOpenCommitURL<CR>", desc = "Git Blame Open Commit URL" },
+            [prefix .. "s"] = { "<Cmd>GitBlameCopySHA<CR>", desc = "Git Blame Copy SHA" },
+            [prefix .. "o"] = { "<Cmd>GitBlameOpenFileURL<CR>", desc = "Git Blame Open File URL" },
+            [prefix .. "y"] = { "<Cmd>GitBlameCopyFileURL<CR>", desc = "Git Blame Copy File URL" },
           },
         },
       },
     },
-  },
-  cmd = {
-    "GitBlameToggle",
-    "GitBlameEnable",
-    "GitBlameOpenCommitURL",
-    "GitBlameCopyCommitURL",
-    "GitBlameOpenFileURL",
-    "GitBlameCopyFileURL",
-    "GitBlameCopySHA",
   },
   opts = {
     enabled = true,
