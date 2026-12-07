@@ -1,11 +1,11 @@
 [[plugin.deps]]
 use = "yazi-rs/plugins:full-border"
-rev = "e0bbd20"
+rev = "97fc4fe"
 hash = "17ebde15c4349f90aedbc45984b98db2"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-enter"
-rev = "e0bbd20"
+rev = "97fc4fe"
 hash = "187cc58ba7ac3befd49c342129e6f1b6"
 
 [flavor]

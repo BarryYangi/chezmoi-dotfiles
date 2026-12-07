@@ -273,8 +273,12 @@ elif [ -s "/usr/local/opt/nvm/etc/bash_completion.d/nvm" ]; then
   . "/usr/local/opt/nvm/etc/bash_completion.d/nvm"
 fi
 
-# locale
+# locale & default editor
 export LANG=en_US.UTF-8
+if command -v nvim >/dev/null 2>&1; then
+  export EDITOR="nvim"
+  export VISUAL="nvim"
+fi
 
 alias e='exit'
 alias cl='clear'
